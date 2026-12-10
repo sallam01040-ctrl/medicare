@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediCare</string>
+    <string name="app_tagline">Clinical Healthcare Platform</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_doctors">Doctors</string>
+    <string name="nav_appointments">Appointments</string>
+    <string name="nav_records">Health</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_reviews">Reviews</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_admin">Admin</string>
+
+    <!-- Common -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_add">Add</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_close">Close</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_upload_photo">Upload Photo</string>
+    <string name="action_remove_photo">Remove Photo</string>
+    <string name="currency_egp">EGP</string>
+    <string name="minutes_short">min</string>
+    <string name="empty_results">No records found.</string>
+    <string name="loading">Loading…</string>
+
+    <!-- Auth -->
+    <string name="sign_in">Sign In</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="full_name">Full Name</string>
+    <string name="phone">Phone</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="register_patient">Create Patient Account</string>
+    <string name="register_doctor">Register as Doctor</string>
+    <string name="specialty">Specialty</string>
+    <string name="license_number">Medical License Number</string>
+    <string name="years_experience">Years of Experience</string>
+    <string name="consultation_fee">Consultation Fee</string>
+    <string name="clinic_name">Clinic Name</string>
+    <string name="clinic_address">Clinic Address</string>
+    <string name="bio">Professional Bio</string>
+    <string name="send_reset_code">Send Reset Code</string>
+    <string name="reset_code">Verification Code</string>
+    <string name="new_password">New Password</string>
+    <string name="reset_password">Reset Password</string>
+    <string name="reset_sent_info">If an active account matches that email, reset instructions were sent.</string>
+    <string name="reset_success">Password updated successfully. You can now sign in.</string>
+    <string name="server_url">API Server URL</string>
+
+    <!-- Patient -->
+    <string name="patient_home_title">Patient Overview</string>
+    <string name="upcoming_appointments">Upcoming Appointments</string>
+    <string name="past_appointments">Past</string>
+    <string name="all_appointments">All</string>
+    <string name="search_doctors_hint">Search doctor, specialty, or clinic…</string>
+    <string name="all_specialties">All Specialties</string>
+    <string name="available_slots">Available Slots</string>
+    <string name="book_appointment">Book Appointment</string>
+    <string name="visit_reason">Reason for Visit</string>
+    <string name="symptoms">Symptoms (optional)</string>
+    <string name="reschedule">Reschedule</string>
+    <string name="cancel_appointment">Cancel Appointment</string>
+    <string name="leave_review">Rate &amp; Review</string>
+    <string name="review_comment">Your feedback (optional)</string>
+    <string name="submit_review">Submit Review</string>
+
+    <!-- Health & Clinical -->
+    <string name="tab_profile">Profile</string>
+    <string name="tab_conditions">Conditions</string>
+    <string name="tab_allergies">Allergies</string>
+    <string name="tab_medications">Medications</string>
+    <string name="tab_visit_notes">Visit Notes</string>
+    <string name="tab_prescriptions">Prescriptions</string>
+    <string name="date_of_birth">Date of Birth (YYYY-MM-DD)</string>
+    <string name="blood_type">Blood Type</string>
+    <string name="height_cm">Height (cm)</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="address">Address</string>
+    <string name="emergency_name">Emergency Contact Name</string>
+    <string name="emergency_phone">Emergency Contact Phone</string>
+    <string name="condition_name">Condition Name</string>
+    <string name="allergen_substance">Allergen / Substance</string>
+    <string name="allergy_reaction">Reaction</string>
+    <string name="medication_name">Medication Name</string>
+    <string name="dosage">Dosage</string>
+    <string name="frequency">Frequency</string>
+
+    <!-- Doctor -->
+    <string name="doctor_dashboard_title">Doctor Dashboard</string>
+    <string name="pending_approval_banner">Your doctor account is awaiting administrator approval before managing schedules or confirming visits.</string>
+    <string name="rejected_banner">Your doctor application was declined.</string>
+    <string name="confirm_appt">Confirm</string>
+    <string name="reject_appt">Decline</string>
+    <string name="complete_appt">Complete</string>
+    <string name="no_show_appt">No Show</string>
+    <string name="patient_summary">Patient Health Summary</string>
+    <string name="visit_note">Clinical Visit Note</string>
+    <string name="chief_complaint">Chief Complaint</string>
+    <string name="diagnosis">Diagnosis</string>
+    <string name="examination">Examination</string>
+    <string name="assessment">Assessment</string>
+    <string name="plan">Treatment Plan</string>
+    <string name="vitals_bp">Blood Pressure</string>
+    <string name="vitals_hr">Heart Rate</string>
+    <string name="vitals_temp">Temperature (°C)</string>
+    <string name="issue_prescription">Issue Prescription</string>
+    <string name="cancel_prescription">Cancel Prescription</string>
+    <string name="add_schedule_block">Add Working Hours Block</string>
+    <string name="save_schedule">Save Weekly Schedule</string>
+    <string name="time_off_blocks">Time Off</string>
+    <string name="add_time_off">Add Time Off</string>
+    <string name="duration_days">Duration (days)</string>
+
+    <!-- Settings & Notifications -->
+    <string name="theme_label">Theme</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_light">Light Mode</string>
+    <string name="theme_dark">Dark Mode</string>
+    <string name="language_label">Language</string>
+    <string name="language_en">English</string>
+    <string name="language_ar">العربية</string>
+    <string name="change_password">Change Password</string>
+    <string name="current_password">Current Password</string>
+    <string name="mark_all_read">Mark All Read</string>
+    <string name="pending_doctors">Pending Doctor Approvals</string>
+    <string name="approve_doctor">Approve</string>
+</resources>

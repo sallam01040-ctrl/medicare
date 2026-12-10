@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediCare</string>
+    <string name="app_tagline">منصة الرعاية الطبية</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_doctors">الأطباء</string>
+    <string name="nav_appointments">المواعيد</string>
+    <string name="nav_records">صحتي</string>
+    <string name="nav_schedule">الجدول</string>
+    <string name="nav_reviews">التقييمات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_notifications">الإشعارات</string>
+    <string name="nav_admin">الإدارة</string>
+
+    <!-- Common -->
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_refresh">تحديث</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="action_upload_photo">رفع صورة</string>
+    <string name="action_remove_photo">حذف الصورة</string>
+    <string name="currency_egp">ج.م</string>
+    <string name="minutes_short">د</string>
+    <string name="empty_results">لا توجد بيانات حالياً.</string>
+    <string name="loading">جاري التحميل…</string>
+
+    <!-- Auth -->
+    <string name="sign_in">تسجيل الدخول</string>
+    <string name="email">البريد الإلكتروني</string>
+    <string name="password">كلمة المرور</string>
+    <string name="full_name">الاسم الكامل</string>
+    <string name="phone">رقم الهاتف</string>
+    <string name="forgot_password">نسيت كلمة المرور؟</string>
+    <string name="register_patient">إنشاء حساب مريض</string>
+    <string name="register_doctor">تسجيل حساب طبيب</string>
+    <string name="specialty">التخصص</string>
+    <string name="license_number">رقم الترخيص الطبي</string>
+    <string name="years_experience">سنوات الخبرة</string>
+    <string name="consultation_fee">رسوم الكشف</string>
+    <string name="clinic_name">اسم العيادة</string>
+    <string name="clinic_address">عنوان العيادة</string>
+    <string name="bio">النبذة المهنية</string>
+    <string name="send_reset_code">إرسال رمز الاستعادة</string>
+    <string name="reset_code">رمز الاستعادة</string>
+    <string name="new_password">كلمة المرور الجديدة</string>
+    <string name="reset_password">تغيير كلمة المرور</string>
+    <string name="reset_sent_info">إذا كان هناك حساب نشط مطابق لهذا البريد الإلكتروني، تم إرسال رمز الاستعادة.</string>
+    <string name="reset_success">تم تحديث كلمة المرور بنجاح. يمكنك تسجيل الدخول الآن.</string>
+    <string name="server_url">عنوان خادم الـ API</string>
+
+    <!-- Patient -->
+    <string name="patient_home_title">ملخص المريض</string>
+    <string name="upcoming_appointments">المواعيد القادمة</string>
+    <string name="past_appointments">السابقة</string>
+    <string name="all_appointments">الكل</string>
+    <string name="search_doctors_hint">ابحث باسم الطبيب أو التخصص أو العيادة…</string>
+    <string name="all_specialties">كل التخصصات</string>
+    <string name="available_slots">المواعيد المتاحة</string>
+    <string name="book_appointment">حجز موعد</string>
+    <string name="visit_reason">سبب الزيارة</string>
+    <string name="symptoms">الأعراض (اختياري)</string>
+    <string name="reschedule">إعادة جدولة</string>
+    <string name="cancel_appointment">إلغاء الموعد</string>
+    <string name="leave_review">تقييم الزيارة</string>
+    <string name="review_comment">تعليقك (اختياري)</string>
+    <string name="submit_review">إرسال التقييم</string>
+
+    <!-- Health & Clinical -->
+    <string name="tab_profile">الملف</string>
+    <string name="tab_conditions">الأمراض</string>
+    <string name="tab_allergies">الحساسية</string>
+    <string name="tab_medications">الأدوية</string>
+    <string name="tab_visit_notes">الملاحظات</string>
+    <string name="tab_prescriptions">الوصفات</string>
+    <string name="date_of_birth">تاريخ الميلاد (YYYY-MM-DD)</string>
+    <string name="blood_type">فصيلة الدم</string>
+    <string name="height_cm">الطول (سم)</string>
+    <string name="weight_kg">الوزن (كجم)</string>
+    <string name="address">العنوان</string>
+    <string name="emergency_name">جهة اتصال الطوارئ</string>
+    <string name="emergency_phone">هاتف الطوارئ</string>
+    <string name="condition_name">اسم الحالة / المرض</string>
+    <string name="allergen_substance">المادة المسببة للحساسية</string>
+    <string name="allergy_reaction">رد الفعل</string>
+    <string name="medication_name">اسم الدواء</string>
+    <string name="dosage">الجرعة</string>
+    <string name="frequency">التكرار</string>
+
+    <!-- Doctor -->
+    <string name="doctor_dashboard_title">لوحة الطبيب</string>
+    <string name="pending_approval_banner">حساب الطبيب بانتظار موافقة المسؤول قبل إدارة جدول العمل أو تأكيد المواعيد.</string>
+    <string name="rejected_banner">لم تتم الموافقة على طلب تسجيل الطبيب.</string>
+    <string name="confirm_appt">تأكيد</string>
+    <string name="reject_appt">رفض</string>
+    <string name="complete_appt">إكمال</string>
+    <string name="no_show_appt">لم يحضر</string>
+    <string name="patient_summary">الملخص الصحي للمريض</string>
+    <string name="visit_note">ملاحظة الزيارة الطبية</string>
+    <string name="chief_complaint">الشكوى الرئيسية</string>
+    <string name="diagnosis">التشخيص</string>
+    <string name="examination">الفحص السريري</string>
+    <string name="assessment">التقييم</string>
+    <string name="plan">الخطة العلاجية</string>
+    <string name="vitals_bp">ضغط الدم</string>
+    <string name="vitals_hr">النبض</string>
+    <string name="vitals_temp">الحرارة (°م)</string>
+    <string name="issue_prescription">إصدار وصفة</string>
+    <string name="cancel_prescription">إلغاء الوصفة</string>
+    <string name="add_schedule_block">إضافة فترة عمل</string>
+    <string name="save_schedule">حفظ جدول العمل</string>
+    <string name="time_off_blocks">أوقات الإجازة</string>
+    <string name="add_time_off">إضافة إجازة</string>
+    <string name="duration_days">المدة (أيام)</string>
+
+    <!-- Settings & Notifications -->
+    <string name="theme_label">المظهر</string>
+    <string name="theme_system">افتراضي النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="language_label">اللغة</string>
+    <string name="language_en">English</string>
+    <string name="language_ar">العربية</string>
+    <string name="change_password">تغيير كلمة المرور</string>
+    <string name="current_password">كلمة المرور الحالية</string>
+    <string name="mark_all_read">تحديد الكل كمقروء</string>
+    <string name="pending_doctors">طلبات الأطباء المعلقة</string>
+    <string name="approve_doctor">اعتماد</string>
+</resources>
