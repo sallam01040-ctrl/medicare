@@ -17,6 +17,8 @@ public interface ReviewRepository extends JpaRepository<Review, UUID> {
 
     Optional<Review> findByAppointmentId(UUID appointmentId);
 
+    List<Review> findAllByAppointmentIdIn(Collection<UUID> appointmentIds);
+
     Page<Review> findAllByDoctorIdOrderByCreatedAtDesc(UUID doctorId, Pageable pageable);
 
     @Query("SELECT COALESCE(AVG(r.rating), 0), COUNT(r) FROM Review r WHERE r.doctorId = :doctorId")
