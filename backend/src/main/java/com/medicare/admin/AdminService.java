@@ -29,8 +29,11 @@ import com.medicare.user.UserDto;
 import com.medicare.user.UserProfileService;
 import com.medicare.user.UserRepository;
 import com.medicare.user.UserStatus;
+import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -155,7 +158,7 @@ public class AdminService {
     public PageResponse<UserDto> listUsers(String query, Role role, UserStatus status, int page, int size) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), 100);
-        String q = query != null ? query.trim() : null;
+        String q = query != null ? query.trim() : "";
         Page<User> users = userRepository.searchUsers(q, role, status, PageRequest.of(safePage, safeSize));
         return PageResponse.from(users.map(userProfileService::toDto));
     }
@@ -225,7 +228,7 @@ public class AdminService {
     public PageResponse<AdminDtos.AdminDoctorDto> listDoctors(ApprovalStatus approvalStatus, String query, int page, int size) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), 100);
-        String q = query != null ? query.trim() : null;
+        String q = query != null ? query.trim() : "";
         Page<Doctor> doctorPage = doctorRepository.adminSearchDoctors(approvalStatus, q, PageRequest.of(safePage, safeSize));
         Map<UUID, DoctorService.RatingSummary> ratings = doctorService.fetchRatingSummaries(
                 doctorPage.getContent().stream().map(Doctor::getUserId).toList());
@@ -316,8 +319,27 @@ public class AdminService {
     ) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), 100);
-        Page<Appointment> appts = appointmentRepository.adminSearch(
-                status, doctorId, patientId, fromAt, toAt, PageRequest.of(safePage, safeSize));
+        Specification<Appointment> spec = (root, cq, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (status != null) {
+                predicates.add(cb.equal(root.get("status"), status));
+            }
+            if (doctorId != null) {
+                predicates.add(cb.equal(root.get("doctorId"), doctorId));
+            }
+            if (patientId != null) {
+                predicates.add(cb.equal(root.get("patientId"), patientId));
+            }
+            if (fromAt != null) {
+                predicates.add(cb.greaterThanOrEqualTo(root.get("startAt"), fromAt));
+            }
+            if (toAt != null) {
+                predicates.add(cb.lessThanOrEqualTo(root.get("startAt"), toAt));
+            }
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+        Page<Appointment> appts = appointmentRepository.findAll(
+                spec, PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.DESC, "startAt")));
         List<AppointmentDtos.AppointmentSummaryDto> enriched = appointmentService.enrichSummaries(appts.getContent());
         return new PageResponse<>(
                 enriched,

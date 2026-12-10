@@ -67,7 +67,7 @@ public class DoctorService {
     ) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), 50);
-        String q = query != null ? query.trim() : null;
+        String q = query != null ? query.trim() : "";
 
         if (availableDate == null && minRating == null && maxFee == null) {
             Page<Doctor> doctorPage = doctorRepository.searchApprovedDoctors(q, specialtyId, PageRequest.of(safePage, safeSize));
@@ -292,15 +292,7 @@ public class DoctorService {
     }
 
     public RatingSummary fetchSingleRatingSummary(UUID doctorId) {
-        Object[] row = reviewRepository.getDoctorRatingSummary(doctorId);
-        if (row == null || row.length < 2) {
-            return RatingSummary.EMPTY;
-        }
-        // Hibernate may wrap single-row aggregate as Object[1] containing Object[2] depending on query shape
-        Object[] values = (row.length == 1 && row[0] instanceof Object[] nested) ? nested : row;
-        double avg = values[0] != null ? roundTwoDecimals(((Number) values[0]).doubleValue()) : 0.0;
-        long count = values[1] != null ? ((Number) values[1]).longValue() : 0L;
-        return new RatingSummary(avg, count);
+        return fetchRatingSummaries(List.of(doctorId)).getOrDefault(doctorId, RatingSummary.EMPTY);
     }
 
     private Doctor findApprovedPublicDoctorOrThrow(UUID doctorId) {
