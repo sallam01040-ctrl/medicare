@@ -13,6 +13,7 @@ public enum ErrorCode {
     EMAIL_EXISTS(HttpStatus.CONFLICT, "error.email_exists"),
     LICENSE_EXISTS(HttpStatus.CONFLICT, "error.license_exists"),
     INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED, "error.invalid_refresh_token"),
+    INVALID_RESET_TOKEN(HttpStatus.BAD_REQUEST, "error.invalid_reset_token"),
     WEAK_PASSWORD(HttpStatus.BAD_REQUEST, "error.weak_password"),
     WRONG_CURRENT_PASSWORD(HttpStatus.BAD_REQUEST, "error.wrong_current_password"),
     DOCTOR_NOT_APPROVED(HttpStatus.FORBIDDEN, "error.doctor_not_approved"),

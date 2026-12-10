@@ -1,0 +1,30 @@
+spring:
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+medicare:
+  jwt:
+    secret: dGVzdC1vbmx5LW1lZGljYXJlLWp3dC1zZWNyZXQta2V5LW11c3QtYmUtYXQtbGVhc3QtMzItYnl0ZXM=
+  storage:
+    path: ${java.io.tmpdir}/medicare-test-storage
+  seed:
+    enabled: false
+    demo-password: ""
+  reminders:
+    enabled: false
+  mail:
+    enabled: false
+  password-reset:
+    ttl: PT30M
+    max-requests-per-window: 3
+    rate-window: PT15M
+    frontend-reset-url: http://localhost:5173/reset-password

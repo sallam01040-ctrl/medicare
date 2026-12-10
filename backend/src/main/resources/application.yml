@@ -20,6 +20,17 @@ spring:
     basename: messages
     encoding: UTF-8
     fallback-to-system-locale: false
+  mail:
+    host: ${MEDICARE_MAIL_HOST:localhost}
+    port: ${MEDICARE_MAIL_PORT:1025}
+    username: ${MEDICARE_MAIL_USERNAME:}
+    password: ${MEDICARE_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MEDICARE_MAIL_AUTH:false}
+          starttls:
+            enable: ${MEDICARE_MAIL_STARTTLS:false}
 
 server:
   port: 8080
@@ -32,10 +43,12 @@ management:
   endpoints:
     web:
       exposure:
-        include: health
+        include: health,info,metrics
   endpoint:
     health:
       show-details: when_authorized
+      probes:
+        enabled: true
 
 medicare:
   jwt:
@@ -52,3 +65,17 @@ medicare:
     path: ${MEDICARE_STORAGE_PATH:./storage}
   reminders:
     enabled: true
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+      - http://localhost:3000
+      - http://127.0.0.1:5173
+      - http://127.0.0.1:3000
+  mail:
+    from: ${MEDICARE_MAIL_FROM:no-reply@medicare.local}
+    enabled: ${MEDICARE_MAIL_ENABLED:false}
+  password-reset:
+    ttl: PT30M
+    max-requests-per-window: 3
+    rate-window: PT15M
+    frontend-reset-url: ${MEDICARE_FRONTEND_RESET_URL:http://localhost:5173/reset-password}

@@ -21,3 +21,6 @@ medicare:
     password: ${MEDICARE_BOOTSTRAP_ADMIN_PASSWORD:}
   seed:
     enabled: true
+    demo-password: ${MEDICARE_DEV_SEED_PASSWORD:MediCare2026!}
+  mail:
+    enabled: ${MEDICARE_MAIL_ENABLED:false}
