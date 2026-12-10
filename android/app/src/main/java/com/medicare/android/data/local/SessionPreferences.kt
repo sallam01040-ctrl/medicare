@@ -1,6 +1,7 @@
 package com.medicare.android.data.local
 
 import android.content.Context
+import com.medicare.android.BuildConfig
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -88,7 +89,7 @@ class SessionPreferences(private val context: Context) {
     }
 
     companion object {
-        const val DEFAULT_BASE_URL = "http://10.0.2.2:8080/"
+        const val DEFAULT_BASE_URL: String = BuildConfig.DEFAULT_API_BASE_URL
     }
 
     val themeModeFlow: Flow<ThemeMode> = context.dataStore.data.map { prefs ->
@@ -104,7 +105,12 @@ class SessionPreferences(private val context: Context) {
     }
 
     val baseUrlFlow: Flow<String> = context.dataStore.data.map { prefs ->
-        prefs[Keys.BASE_URL]?.ifBlank { DEFAULT_BASE_URL } ?: DEFAULT_BASE_URL
+        val stored = prefs[Keys.BASE_URL]?.trim().orEmpty()
+        when {
+            stored.isBlank() -> DEFAULT_BASE_URL
+            !BuildConfig.DEBUG && stored.startsWith("http://", ignoreCase = true) -> DEFAULT_BASE_URL
+            else -> if (stored.endsWith("/")) stored else "$stored/"
+        }
     }
 
     val hasSessionFlow: Flow<Boolean> = context.dataStore.data.map { prefs ->

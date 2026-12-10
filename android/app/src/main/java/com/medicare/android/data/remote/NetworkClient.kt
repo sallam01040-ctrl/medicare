@@ -1,5 +1,6 @@
 package com.medicare.android.data.remote
 
+import com.medicare.android.BuildConfig
 import com.medicare.android.data.local.SessionPreferences
 import com.medicare.android.data.model.AuthResponse
 import com.medicare.android.data.model.RefreshRequest
@@ -36,13 +37,17 @@ class NetworkClient(private val prefs: SessionPreferences) {
     private var cachedApi: MedicareApi? = null
 
     val okHttpClient: OkHttpClient = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(25, TimeUnit.SECONDS)
-        .writeTimeout(25, TimeUnit.SECONDS)
+        .connectTimeout(35, TimeUnit.SECONDS)
+        .readTimeout(60, TimeUnit.SECONDS)
+        .writeTimeout(45, TimeUnit.SECONDS)
         .addInterceptor(DynamicBaseUrlAndAuthInterceptor())
         .addInterceptor(
             HttpLoggingInterceptor().apply {
-                level = HttpLoggingInterceptor.Level.BASIC
+                level = if (BuildConfig.DEBUG) {
+                    HttpLoggingInterceptor.Level.BASIC
+                } else {
+                    HttpLoggingInterceptor.Level.NONE
+                }
             }
         )
         .authenticator(TokenRefreshAuthenticator())
