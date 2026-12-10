@@ -1,0 +1,4 @@
+target/
+storage/
+.mvn/timing.properties
+*.log

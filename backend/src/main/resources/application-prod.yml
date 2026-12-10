@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${MEDICARE_DB_URL}
+    username: ${MEDICARE_DB_USERNAME}
+    password: ${MEDICARE_DB_PASSWORD}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+medicare:
+  jwt:
+    secret: ${MEDICARE_JWT_SECRET}
+  storage:
+    path: ${MEDICARE_STORAGE_PATH}
+  bootstrap-admin:
+    email: ${MEDICARE_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${MEDICARE_BOOTSTRAP_ADMIN_PASSWORD:}
+  seed:
+    enabled: false

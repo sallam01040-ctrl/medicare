@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: ${MEDICARE_DB_URL:jdbc:postgresql://localhost:5433/medicare}
+    username: ${MEDICARE_DB_USERNAME:medicare}
+    password: ${MEDICARE_DB_PASSWORD:medicare}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+medicare:
+  jwt:
+    # DEV-ONLY secret (never use in production)
+    secret: ZGV2LW9ubHktbWVkaWNhcmUtand0LXNlY3JldC1rZXktbXVzdC1iZS1hdC1sZWFzdC0zMi1ieXRlcw==
+  storage:
+    path: ${MEDICARE_STORAGE_PATH:./storage}
+  bootstrap-admin:
+    email: ${MEDICARE_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${MEDICARE_BOOTSTRAP_ADMIN_PASSWORD:}
+  seed:
+    enabled: true

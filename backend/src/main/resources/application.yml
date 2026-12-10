@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: medicare-api
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  messages:
+    basename: messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when_authorized
+
+medicare:
+  jwt:
+    issuer: medicare-api
+    access-ttl: PT15M
+    refresh-ttl: P30D
+  appointments:
+    cancellation-cutoff: PT2H
+    min-lead-time: PT1H
+    booking-horizon: P90D
+  clinic:
+    default-zone: Africa/Cairo
+  storage:
+    path: ${MEDICARE_STORAGE_PATH:./storage}
+  reminders:
+    enabled: true

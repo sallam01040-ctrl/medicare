@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+keystore.properties
+**/build/
+**/target/
+storage/
+backend/storage/
+.idea/
+*.iml
+.DS_Store
+dist/
+*.apk
+!docs/**
