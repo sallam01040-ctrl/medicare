@@ -7,8 +7,8 @@ local.properties
 keystore.properties
 **/build/
 **/target/
-storage/
-backend/storage/
+/storage/
+/backend/storage/
 .idea/
 *.iml
 .DS_Store
