@@ -15,3 +15,8 @@ backend/storage/
 dist/
 *.apk
 !docs/**
+
+node_modules/
+web/dist/
+android/.gradle/
+android/app/build/
