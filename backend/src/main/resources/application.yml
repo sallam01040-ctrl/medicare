@@ -49,6 +49,9 @@ management:
       show-details: when_authorized
       probes:
         enabled: true
+  health:
+    mail:
+      enabled: false
 
 medicare:
   jwt:
