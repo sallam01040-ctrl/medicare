@@ -114,7 +114,7 @@ export function DoctorPublicDetailPage() {
         onClick={() => navigate(-1)}
         className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
         <span>{t.common.back}</span>
       </button>
 

@@ -6,7 +6,10 @@ import { I18nProvider, useI18n } from '../i18n/I18nContext';
 import { ThemeProvider, useTheme } from '../theme/ThemeContext';
 import { StatusBadge } from '../components/UiPrimitives';
 import { AdminDashboardPage } from '../pages/AdminPages';
+import { DoctorDashboardPage } from '../pages/DoctorPages';
 import { DoctorsPublicPage } from '../pages/DoctorsPublicPage';
+import { PatientDashboardPage } from '../pages/PatientPages';
+import { AuthProvider } from '../auth/AuthContext';
 
 function ControlsProbe() {
   const { lang, dir, t, setLang } = useI18n();
@@ -181,6 +184,100 @@ describe('MediCare Web Core Infrastructure & Pages', () => {
     expect(screen.getByText(/650 EGP/)).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText('25')).toBeInTheDocument());
     expect(screen.getByText('2026-12')).toBeInTheDocument();
+
+    vi.unstubAllGlobals();
+  });
+
+  it('renders patient dashboard with severe allergy warning and doctor workspace summary', async () => {
+    tokenStorage.clear();
+    const fetchMock = vi.fn((url: string) => {
+      if (url.includes('/api/v1/appointments')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              content: [
+                {
+                  id: 'a1',
+                  patientId: 'p1',
+                  patientName: 'Ahmed Samir',
+                  doctorId: 'd1',
+                  doctorName: 'Dr. Karim El-Sayed',
+                  specialtyNameEn: 'Cardiology',
+                  specialtyNameAr: 'أمراض القلب',
+                  clinicName: 'Nile Heart Clinic',
+                  doctorTimeZone: 'Africa/Cairo',
+                  consultationFee: 650,
+                  startAt: '2026-12-20T09:00:00Z',
+                  endAt: '2026-12-20T09:30:00Z',
+                  status: 'CONFIRMED',
+                  reason: 'Annual cardiac check',
+                  hasVisitNote: false,
+                  hasReview: false,
+                  createdAt: '2026-12-10T09:00:00Z',
+                },
+              ],
+              page: 0,
+              size: 5,
+              totalElements: 1,
+              totalPages: 1,
+            }),
+            { status: 200 },
+          ),
+        );
+      }
+      if (url.includes('/api/v1/patients/me/medications')) {
+        return Promise.resolve(
+          new Response(JSON.stringify([{ id: 'm1', name: 'Amlodipine', active: true }]), { status: 200 }),
+        );
+      }
+      if (url.includes('/api/v1/patients/me/conditions')) {
+        return Promise.resolve(
+          new Response(JSON.stringify([{ id: 'c1', name: 'Hypertension', status: 'MANAGED' }]), { status: 200 }),
+        );
+      }
+      if (url.includes('/api/v1/patients/me/allergies')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify([{ id: 'al1', substance: 'Penicillin', severity: 'SEVERE' }]),
+            { status: 200 },
+          ),
+        );
+      }
+      if (url.includes('/api/v1/doctors/me')) {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify({
+              id: 'd1',
+              fullName: 'Dr. Karim El-Sayed',
+              specialtyNameEn: 'Cardiology',
+              specialtyNameAr: 'أمراض القلب',
+              approvalStatus: 'APPROVED',
+              averageRating: 4.9,
+              totalReviews: 8,
+            }),
+            { status: 200 },
+          ),
+        );
+      }
+      return Promise.resolve(new Response('{}', { status: 404 }));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(
+      <MemoryRouter>
+        <ThemeProvider>
+          <I18nProvider>
+            <AuthProvider>
+              <PatientDashboardPage />
+              <DoctorDashboardPage />
+            </AuthProvider>
+          </I18nProvider>
+        </ThemeProvider>
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => expect(screen.getByText(/Penicillin/)).toBeInTheDocument());
+    expect(screen.getByText('4.9')).toBeInTheDocument();
 
     vi.unstubAllGlobals();
   });
