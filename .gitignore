@@ -20,3 +20,5 @@ node_modules/
 web/dist/
 android/.gradle/
 android/app/build/
+.kotlin/
+/.gradle/
