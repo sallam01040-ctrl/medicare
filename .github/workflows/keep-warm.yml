@@ -1,0 +1,15 @@
+name: Keep demo API warm
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping liveness probe
+        env:
+          API: ${{ vars.MEDICARE_API_URL }}
+        run: |
+          if [ -z "$API" ]; then echo "MEDICARE_API_URL not set"; exit 0; fi
+          curl -fsS --max-time 90 "$API/actuator/health/liveness"

@@ -13,7 +13,8 @@ RUN addgroup -S medicare && adduser -S medicare -G medicare \
     && chown -R medicare:medicare /var/lib/medicare /app
 COPY --from=build /workspace/target/*.jar app.jar
 USER medicare
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0"
 EXPOSE 8080
-HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 \
-    CMD wget -qO- http://localhost:8080/actuator/health || exit 1
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=45s --retries=5 \
+    CMD sh -c 'wget -qO- http://localhost:${PORT:-8080}/actuator/health/liveness || exit 1'
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

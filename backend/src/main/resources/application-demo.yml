@@ -1,0 +1,12 @@
+# Demo profile: activate together with prod (SPRING_PROFILES_ACTIVE=prod,demo) to host a
+# presentation environment with realistic sample data and Swagger UI. Never use for real patients.
+springdoc:
+  api-docs:
+    enabled: ${MEDICARE_SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${MEDICARE_SWAGGER_ENABLED:true}
+
+medicare:
+  seed:
+    enabled: ${MEDICARE_SEED_ENABLED:true}
+    demo-password: ${MEDICARE_DEMO_PASSWORD:}

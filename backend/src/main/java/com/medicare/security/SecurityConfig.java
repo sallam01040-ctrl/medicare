@@ -22,6 +22,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -71,9 +72,14 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource(MedicareProperties properties) {
         CorsConfiguration config = new CorsConfiguration();
-        List<String> origins = properties.cors() != null && properties.cors().allowedOrigins() != null
+        List<String> rawOrigins = properties.cors() != null && properties.cors().allowedOrigins() != null
                 ? properties.cors().allowedOrigins()
                 : List.of("http://localhost:5173", "http://localhost:3000");
+        List<String> origins = rawOrigins.stream()
+                .flatMap(entry -> Arrays.stream(entry.split(",")))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
         config.setAllowedOrigins(origins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "Accept-Language", "X-Request-Id"));

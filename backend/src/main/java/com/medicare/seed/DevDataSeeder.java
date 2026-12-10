@@ -63,7 +63,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Component
-@Profile("dev")
+@Profile({"dev", "demo"})
 @ConditionalOnProperty(name = "medicare.seed.enabled", havingValue = "true")
 @Order(20)
 public class DevDataSeeder implements ApplicationRunner {
